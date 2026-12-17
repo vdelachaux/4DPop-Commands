@@ -13,3 +13,5 @@
 
 # 4DPop-Commands
 Quickly get to the 4D command documentation, and drag-and-drop commands (and their parameters!) into the method editor.
+
+⚠️ This component is obsolete and will no longer be updated, as 4D provides native access to online documentation through the [View Documentation](https://developer.4d.com/docs/code-editor/write-class-method#show-documentation) feature.
