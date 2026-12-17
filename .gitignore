@@ -75,3 +75,7 @@ Resources/en.xml
 Resources/fr.xml
 
 /Components
+
+buildApp.xml
+Settings/buildApp.4DSettings
+Preferences

@@ -1,18 +1,22 @@
+// MARK:- Actions to be executed only in interpreted mode
+
 If (Not:C34(Is compiled mode:C492))
 	
-	init
+	Try
+		
+		// Installing quickOpen
+		EXECUTE METHOD:C1007("quickOpenInit"; *; Formula:C1597(MODIFIERS); Formula:C1597(KEYCODE))
+		ON EVENT CALL:C190("quickOpenEventHandler"; "$quickOpenListener")
+		
+		// Define embedded quickOpen actions
+		Try(EXECUTE METHOD:C1007("INSTALL ACTIONS"))
+		
+	Catch
+		
+		ALERT:C41("4DPop QuickOpen is not loaded")
+		
+	End try
 	
-	If (Not:C34(Is compiled mode:C492))
-		
-		// Installing 4DPop QuickOpen
-		ARRAY TEXT:C222($componentsArray; 0)
-		COMPONENT LIST:C1001($componentsArray)
-		
-		If (Find in array:C230($componentsArray; "4DPop QuickOpen")>0)
-			
-			EXECUTE METHOD:C1007("quickOpenInit"; *; Formula:C1597(MODIFIERS); Formula:C1597(KEYCODE))
-			ON EVENT CALL:C190("quickOpenEventHandler"; "$quickOpenListener")
-			
-		End if 
-	End if 
+	UPDATE BUILD SETTINGS
+	
 End if 

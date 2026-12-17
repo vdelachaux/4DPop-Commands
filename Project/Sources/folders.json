@@ -5,7 +5,8 @@
 			"BUILD_LOCALIZATION_MACROS",
 			"clean4dFolder",
 			"CREATE_MACROS_LANGUAGE",
-			"MONITOR_DELETED_METHODS"
+			"MONITOR_DELETED_METHODS",
+			"UPDATE BUILD SETTINGS"
 		]
 	},
 	"Macros": {
@@ -26,6 +27,7 @@
 			"GET_COMMAND_LIST",
 			"getSyntax",
 			"helpUrlTemplate",
+			"init",
 			"noError",
 			"setOption"
 		],
