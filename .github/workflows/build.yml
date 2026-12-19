@@ -19,13 +19,22 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
+    - name: Compute bundle name from repo
+      shell: pwsh
+      run: |
+        $repoName = "${{github.event.repository.name}}" -split "/" | Select-Object -Last 1
+        # remplace les tirets par des espaces
+        $bundleName = ($repoName -replace "-", " ") + ".4dbase"
+        Write-Host "Bundle name will be: $bundleName"
+        echo "BUNDLE_NAME=$bundleName" >> $GITHUB_ENV
+        
       - name: Checkout current repository
         uses: actions/checkout@v6
 
       - name: Prepare build inputs
         uses: vdelachaux/prepare-build-inputs@main
         with:
-          component-name: "4DPop Commands"
+          component-name: "BUNDLE_NAME"
 
       - name: Build
         uses: 4d/build4d-action@main
